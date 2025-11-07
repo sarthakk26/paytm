@@ -33,9 +33,11 @@ export default function Home() {
         />
         <ol>
           <li>
-            Get started by editing <code>apps/web/app/page.tsx</code>
+            Get started by edit ing <code>apps/web/app/page.tsx</code>
           </li>
+          <div className="text-blue-600">
           <li>Save and see your changes instantly.</li>
+          </div>
         </ol>
 
         <div className={styles.ctas}>

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { PrismaClient } from '@repo/db'
+import { Button } from '@repo/ui/src/button';
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
