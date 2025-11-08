@@ -1,20 +1,23 @@
-"use client";
+//import React from "react";
 
-import { ReactNode } from "react";
-
-interface ButtonProps {
-  children: ReactNode;
-  className?: string;
+export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   appName: string;
-}
+  className?: string;
+  children?: React.ReactNode;
+};
 
-export const Button = ({ children, className, appName }: ButtonProps) => {
+export const Button: React.FC<ButtonProps> = ({
+  appName,
+  className,
+  children,
+  ...rest
+}) => {
   return (
     <button
+      {...rest}                 // ✅ spreads onClick, disabled, etc.
       className={className}
-      onClick={() => alert(`Hello from your ${appName} app!`)}
     >
-      {children}
+      {appName}: {children}
     </button>
   );
 };
