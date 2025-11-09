@@ -1,23 +1,19 @@
-//import React from "react";
+"use client";
 
-export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  appName: string;
-  className?: string;
-  children?: React.ReactNode;
-};
+import { ReactNode } from "react";
 
-export const Button: React.FC<ButtonProps> = ({
-  appName,
-  className,
-  children,
-  ...rest
-}) => {
+interface ButtonProps {
+  children: ReactNode;
+  onClick: () => void;
+}
+
+export const Button = ({ onClick, children }: ButtonProps) => {
   return (
     <button
-      {...rest}                 // ✅ spreads onClick, disabled, etc.
-      className={className}
-    >
-      {appName}: {children}
+      onClick={onClick}
+      type="button"
+      className="text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2">
+      {children}
     </button>
   );
 };

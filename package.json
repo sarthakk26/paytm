@@ -4,12 +4,19 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
+
+    "db:generate": "cd packages/db && dotenv -e ../../.env.local -- npx prisma generate",
+    "db:push": "dotenv -e .env.local -- npx prisma db push --schema=./packages/db/prisma/schema.prisma",
+    "db:migrate": "dotenv -e .env.local -- npx prisma migrate dev --schema=./packages/db/prisma/schema.prisma",
+    "db:studio": "dotenv -e .env.local -- npx prisma studio --schema=./packages/db/prisma/schema.prisma",
+
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types"
   },
   "devDependencies": {
     "@types/node": "^24.10.0",
+    "dotenv-cli": "^11.0.0",
     "prettier": "^3.6.2",
     "turbo": "^2.6.0",
     "typescript": "5.9.2"

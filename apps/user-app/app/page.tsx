@@ -1,13 +1,13 @@
 "use client";
-import { useBalance } from "@repo/store";
+import {Appbar} from "@repo/ui/src/Appbar"
+import { signIn, signOut, useSession } from "next-auth/react";
 
 export default function Page() {
-  const balance = useBalance();
 
+  const session = useSession();
   return (
-    <div style={{ padding: 20 }}>
-      <h1>Welcome to Jotai Store Example 💰</h1>
-      <p>Current balance: {balance}</p>
+    <div>
+      <Appbar onSignin={signIn} onSignout={signOut} user={session.data?.user}/>
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Providers } from "@repo/store/src";
+import { Providers } from "@/providers";
+
+
 
 export const metadata: Metadata = {
   title: "Create Next App",
